@@ -221,8 +221,15 @@ if [[ -z $name ]]; then
   name=${1%/}
   name=${name##*/}
 fi
+[[ $name != . && $name != .. ]] || die "cannot determine archive name for: ${name} (use -n NAME)"
 name=${name//[^A-Za-z0-9._-]/_}
 [[ -n $name ]] || name=archive
+
+for f in "$@"; do
+  if [[ $f == .. || $f == ../ || $f == */.. || $f == */../ ]]; then
+    echo "$prog: warning: $f is a parent directory; the archive will contain everything under it" >&2
+  fi
+done
 
 stamp=$(date +%F_%H-%M)
 out="$dir/quicktar-$name-$stamp.$ext"
