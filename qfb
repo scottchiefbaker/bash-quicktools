@@ -230,6 +230,12 @@ done
 if [[ $dryrun -eq 1 ]]; then
   for i in "${!inputs[@]}"; do
     echo "Would compress ${inputs[i]} -> ${outputs[i]}"
+    if [[ $test_after -eq 1 ]]; then
+      echo "Would test ${outputs[i]}"
+    fi
+    if [[ $remove -eq 1 ]]; then
+      echo "Would remove ${inputs[i]}"
+    fi
   done
   exit 0
 fi
