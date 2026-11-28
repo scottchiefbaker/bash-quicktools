@@ -257,7 +257,12 @@ for x in "${excludes[@]}"; do
 done
 
 if [[ $dryrun -eq 1 ]]; then
-  echo "Would run: tar ${tar_args[*]} ${members[*]}"
+  quoted=()
+  for a in tar "${tar_args[@]}" "${members[@]}"; do
+    quoted+=("$(printf '%q' "$a")")
+  done
+  echo "Would run: ${quoted[*]}"
+  [[ $checksum -eq 1 ]] && echo "Would write checksum: $out.sha256"
   exit 0
 fi
 
