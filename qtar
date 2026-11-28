@@ -54,6 +54,7 @@ if [[ $has_zstd -eq 1 ]]; then
   fmt=zst
 else
   fmt=gz
+  default_fallback=1
 fi
 level=
 checksum=0
@@ -205,6 +206,9 @@ case $fmt in
 esac
 if [[ -n $tool ]]; then
   command -v "$tool" >/dev/null || die "$tool is not installed"
+fi
+if [[ ${default_fallback:-0} -eq 1 && $fmt_set -eq 0 ]]; then
+  echo "$prog: zstd not found, using gz (.tar.gz) instead; use -c to choose a format" >&2
 fi
 [[ $level =~ ^[1-9]$ ]] || die "level must be 1-9"
 
