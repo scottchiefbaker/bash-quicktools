@@ -49,7 +49,11 @@ Run `-h` on any script for its full option list.
 
 ## 📝 Notes
 
-- Timestamps have minute resolution, so two runs in the same minute overwrite each other's output.
+- Known limitation: timestamps have minute resolution, so a second run in the same minute
+  silently overwrites the first run's archive (and its `.sha256` file, if any). No warning is
+  given. The intended behavior is that an existing archive is never overwritten: either the
+  stamp gains seconds precision, or the script refuses to write when the output already exists.
+  Until then, avoid running the same writer twice on the same name within a minute.
 - `qfb --diff` compares files and `qtar --diff` compares directories, in both cases against the
   newest archive matching the name, searched in the `-o` directory (`/var/tmp` by default).
   Neither reads `qzip` archives.

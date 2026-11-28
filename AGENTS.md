@@ -18,7 +18,7 @@ Bash-only repo: three standalone scripts at the root (`qfb`, `qtar`, `qzip`) and
   - `qtar`: `quicktar-NAME-STAMP.tar.{zst,gz,xz,bz2}` or `.tar`
   - `qzip`: `quickzip-NAME-STAMP.zip`
 - `qfb -d` matches a file against `quickfile-*` archives only, and `qtar -d` matches a directory against `quicktar-*` archives only. Neither reads `qzip` archives. If you change a prefix, extension, or stamp format, update the matching `-d` mode too.
-- Stamps have minute resolution. Two runs in the same minute overwrite each other's output.
+- Known limitation (TODO #16): stamps have minute resolution, so two runs in the same minute overwrite each other's output silently. The desired behavior is that an existing archive is never overwritten, achieved either by seconds-precision stamps or by refusing to write when the output exists. Don't rely on the current behavior, and don't change the stamp format without updating the `-d` regexes and this contract.
 
 ## Behavior gotchas
 
